@@ -64,14 +64,14 @@ export function AddCryptoModal({ entry, onSubmit, onClose }: Props) {
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
       onClick={e => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-[#1a1d27] rounded-2xl border border-white/10 w-full max-w-md mx-4 shadow-2xl">
-        <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-white/5">
-          <h2 className="text-lg font-semibold text-white">
+      <div className="bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-light)] w-full max-w-md mx-4 shadow-2xl">
+        <div className="flex items-center justify-between px-6 pt-6 pb-4 border-b border-[var(--border-subtle)]">
+          <h2 className="text-lg font-semibold text-[var(--text-primary)]">
             {entry ? 'Modifier la crypto' : 'Ajouter une crypto'}
           </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white text-xl leading-none cursor-pointer"
+            className="text-[var(--text-muted)] hover:text-[var(--text-primary)] text-xl leading-none cursor-pointer"
           >
             ×
           </button>
@@ -145,7 +145,7 @@ export function AddCryptoModal({ entry, onSubmit, onClose }: Props) {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-medium transition-colors cursor-pointer"
+              className="flex-1 px-4 py-2.5 rounded-lg bg-[var(--bg-overlay)] hover:bg-[var(--bg-overlay-hover)] text-[var(--text-secondary)] text-sm font-medium transition-colors cursor-pointer"
             >
               Annuler
             </button>
@@ -163,7 +163,7 @@ export function AddCryptoModal({ entry, onSubmit, onClose }: Props) {
 }
 
 function inputCls(hasError: boolean) {
-  return `w-full bg-[#0f1117] border ${hasError ? 'border-red-500' : 'border-white/10'} rounded-lg px-3 py-2 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-violet-500 transition-colors`
+  return `w-full bg-[var(--bg-base)] border ${hasError ? 'border-red-500' : 'border-[var(--border-light)]'} rounded-lg px-3 py-2 text-sm text-[var(--text-primary)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-violet-500 transition-colors`
 }
 
 function Field({ label, children, error, className = '' }: {
@@ -174,9 +174,9 @@ function Field({ label, children, error, className = '' }: {
 }) {
   return (
     <div className={className}>
-      <label className="block text-xs text-slate-400 mb-1.5">{label}</label>
+      <label className="block text-xs text-[var(--text-muted)] mb-1.5">{label}</label>
       {children}
-      {error && <p className="text-xs text-red-400 mt-1">{error}</p>}
+      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
     </div>
   )
 }

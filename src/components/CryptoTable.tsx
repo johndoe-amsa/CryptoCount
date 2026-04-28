@@ -36,48 +36,48 @@ export function CryptoTable({ entries, onEdit, onDelete, onUpdate }: Props) {
   }
 
   return (
-    <div className="rounded-xl border border-white/5 overflow-hidden">
+    <div className="rounded-xl border border-[var(--border-subtle)] overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-[#1a1d27] text-left">
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">Crypto</th>
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider text-right">Tokens</th>
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider text-right">Prix d'achat</th>
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider text-right">
+            <tr className="bg-[var(--bg-surface)] text-left">
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider">Crypto</th>
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider text-right">Tokens</th>
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider text-right">Prix d'achat</th>
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider text-right">
                 <span title="Cliquez sur la valeur pour modifier">Cible ✏</span>
               </th>
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider text-right">Investi</th>
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider text-right">Valeur cible</th>
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider text-right">Gain / Perte</th>
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider text-right">ROI</th>
-              <th className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider"></th>
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider text-right">Investi</th>
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider text-right">Valeur cible</th>
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider text-right">Gain / Perte</th>
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider text-right">ROI</th>
+              <th className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-[var(--border-subtle)]">
             {entries.map(entry => {
               const { invested, futureValue, gainLoss, gainLossPercent } = calcStats(entry)
               const isPositive = gainLoss >= 0
-              const gainColor = isPositive ? 'text-emerald-400' : 'text-red-400'
+              const gainColor = isPositive ? 'text-emerald-500' : 'text-red-500'
               const isEditing = editingFuture?.id === entry.id
 
               return (
-                <tr key={entry.id} className="bg-[#13151e] hover:bg-[#1a1d27] transition-colors group">
+                <tr key={entry.id} className="bg-[var(--bg-row)] hover:bg-[var(--bg-hover)] transition-colors group">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-xs font-bold text-violet-300">
+                      <div className="w-8 h-8 rounded-full bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-xs font-bold text-violet-500">
                         {entry.symbol.slice(0, 3)}
                       </div>
                       <div>
-                        <p className="font-medium text-slate-100">{entry.name}</p>
-                        <p className="text-xs text-slate-500">{entry.symbol}</p>
+                        <p className="font-medium text-[var(--text-primary)]">{entry.name}</p>
+                        <p className="text-xs text-[var(--text-subtle)]">{entry.symbol}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-300">
+                  <td className="px-4 py-3 text-right text-[var(--text-secondary)]">
                     {entry.tokens.toLocaleString('fr-FR', { maximumFractionDigits: 8 })}
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-300">
+                  <td className="px-4 py-3 text-right text-[var(--text-secondary)]">
                     {fmtPrice(entry.avgBuyPrice)}
                   </td>
                   <td className="px-4 py-3 text-right">
@@ -94,20 +94,20 @@ export function CryptoTable({ entries, onEdit, onDelete, onUpdate }: Props) {
                           if (e.key === 'Enter') handleFuturePriceBlur(entry)
                           if (e.key === 'Escape') setEditingFuture(null)
                         }}
-                        className="w-28 bg-[#0f1117] border border-violet-500 rounded px-2 py-1 text-sm text-slate-200 focus:outline-none text-right"
+                        className="w-28 bg-[var(--bg-base)] border border-violet-500 rounded px-2 py-1 text-sm text-[var(--text-primary)] focus:outline-none text-right"
                       />
                     ) : (
                       <button
                         onClick={() => setEditingFuture({ id: entry.id, value: String(entry.futurePrice) })}
-                        className="text-blue-300 hover:text-blue-200 hover:underline cursor-pointer"
+                        className="text-blue-500 hover:text-blue-400 hover:underline cursor-pointer"
                         title="Cliquer pour modifier"
                       >
                         {fmtPrice(entry.futurePrice)}
                       </button>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-300">{fmtUSD(invested)}</td>
-                  <td className="px-4 py-3 text-right text-blue-300 font-medium">{fmtUSD(futureValue)}</td>
+                  <td className="px-4 py-3 text-right text-[var(--text-secondary)]">{fmtUSD(invested)}</td>
+                  <td className="px-4 py-3 text-right text-blue-500 font-medium">{fmtUSD(futureValue)}</td>
                   <td className={`px-4 py-3 text-right font-medium ${gainColor}`}>
                     {gainLoss >= 0 ? '+' : ''}{fmtUSD(gainLoss)}
                   </td>
@@ -118,7 +118,7 @@ export function CryptoTable({ entries, onEdit, onDelete, onUpdate }: Props) {
                     <div className="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button
                         onClick={() => onEdit(entry)}
-                        className="p-1.5 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-overlay-hover)] transition-colors cursor-pointer"
                         title="Modifier"
                       >
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -136,7 +136,7 @@ export function CryptoTable({ entries, onEdit, onDelete, onUpdate }: Props) {
                           </button>
                           <button
                             onClick={() => setDeleteConfirm(null)}
-                            className="px-2 py-1 rounded text-xs bg-white/10 hover:bg-white/15 text-slate-300 transition-colors cursor-pointer"
+                            className="px-2 py-1 rounded text-xs bg-[var(--bg-overlay-hover)] hover:bg-[var(--bg-overlay-hover2)] text-[var(--text-secondary)] transition-colors cursor-pointer"
                           >
                             Non
                           </button>
@@ -144,7 +144,7 @@ export function CryptoTable({ entries, onEdit, onDelete, onUpdate }: Props) {
                       ) : (
                         <button
                           onClick={() => setDeleteConfirm(entry.id)}
-                          className="p-1.5 rounded text-slate-400 hover:text-red-400 hover:bg-red-400/10 transition-colors cursor-pointer"
+                          className="p-1.5 rounded text-[var(--text-muted)] hover:text-red-500 hover:bg-red-400/10 transition-colors cursor-pointer"
                           title="Supprimer"
                         >
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -162,21 +162,21 @@ export function CryptoTable({ entries, onEdit, onDelete, onUpdate }: Props) {
             })}
           </tbody>
           <tfoot>
-            <tr className="bg-[#1a1d27] border-t border-white/10">
-              <td colSpan={4} className="px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">
+            <tr className="bg-[var(--bg-surface)] border-t border-[var(--border-light)]">
+              <td colSpan={4} className="px-4 py-3 text-xs font-medium text-[var(--text-subtle)] uppercase tracking-wider">
                 Total ({entries.length} crypto{entries.length > 1 ? 's' : ''})
               </td>
-              <td className="px-4 py-3 text-right font-semibold text-slate-200">
+              <td className="px-4 py-3 text-right font-semibold text-[var(--text-primary)]">
                 {fmtUSD(entries.reduce((s, e) => s + calcStats(e).invested, 0))}
               </td>
-              <td className="px-4 py-3 text-right font-semibold text-blue-300">
+              <td className="px-4 py-3 text-right font-semibold text-blue-500">
                 {fmtUSD(entries.reduce((s, e) => s + calcStats(e).futureValue, 0))}
               </td>
               {(() => {
                 const totalGain = entries.reduce((s, e) => s + calcStats(e).gainLoss, 0)
                 const totalInvested = entries.reduce((s, e) => s + calcStats(e).invested, 0)
                 const pct = totalInvested > 0 ? (totalGain / totalInvested) * 100 : 0
-                const c = totalGain >= 0 ? 'text-emerald-400' : 'text-red-400'
+                const c = totalGain >= 0 ? 'text-emerald-500' : 'text-red-500'
                 return (
                   <>
                     <td className={`px-4 py-3 text-right font-semibold ${c}`}>
