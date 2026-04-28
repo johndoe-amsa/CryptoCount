@@ -16,14 +16,24 @@ function loadEntries(): CryptoEntry[] {
   }
 }
 
+function loadTheme(): 'dark' | 'light' {
+  return (localStorage.getItem('theme') as 'dark' | 'light') ?? 'dark'
+}
+
 export default function App() {
   const [entries, setEntries] = useState<CryptoEntry[]>(loadEntries)
   const [showModal, setShowModal] = useState(false)
   const [editEntry, setEditEntry] = useState<CryptoEntry | null>(null)
+  const [theme, setTheme] = useState<'dark' | 'light'>(loadTheme)
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
   }, [entries])
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem('theme', theme)
+  }, [theme])
 
   const totalInvested = entries.reduce((sum, e) => sum + calcStats(e).invested, 0)
   const totalFuture = entries.reduce((sum, e) => sum + calcStats(e).futureValue, 0)
@@ -60,25 +70,50 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0f1117] text-slate-200">
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
       <div className="max-w-6xl mx-auto px-4 py-8">
         <header className="mb-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-white tracking-tight">
+              <h1 className="text-3xl font-bold tracking-tight text-[var(--text-primary)]">
                 CryptoCount
               </h1>
-              <p className="text-slate-400 mt-1 text-sm">
+              <p className="text-[var(--text-muted)] mt-1 text-sm">
                 Simulez vos gains et pertes sur vos investissements crypto
               </p>
             </div>
-            <button
-              onClick={() => { setEditEntry(null); setShowModal(true) }}
-              className="flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors cursor-pointer"
-            >
-              <span className="text-lg leading-none">+</span>
-              Ajouter une crypto
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}
+                className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-overlay)] transition-colors cursor-pointer"
+                title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
+              >
+                {theme === 'dark' ? (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                  </svg>
+                ) : (
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                  </svg>
+                )}
+              </button>
+              <button
+                onClick={() => { setEditEntry(null); setShowModal(true) }}
+                className="flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors cursor-pointer"
+              >
+                <span className="text-lg leading-none">+</span>
+                Ajouter une crypto
+              </button>
+            </div>
           </div>
         </header>
 
@@ -99,9 +134,9 @@ export default function App() {
         />
 
         {entries.length === 0 && (
-          <div className="text-center py-20 text-slate-500">
+          <div className="text-center py-20 text-[var(--text-subtle)]">
             <div className="text-5xl mb-4">₿</div>
-            <p className="text-lg font-medium text-slate-400">Aucune crypto ajoutée</p>
+            <p className="text-lg font-medium text-[var(--text-muted)]">Aucune crypto ajoutée</p>
             <p className="text-sm mt-1">Cliquez sur "Ajouter une crypto" pour commencer</p>
           </div>
         )}
